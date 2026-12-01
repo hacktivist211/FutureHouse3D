@@ -1,0 +1,756 @@
+{
+  "floorNumber": 4,
+  "label": "4th Floor \u2014 Family Duplex (Lower)",
+  "shortLabel": "Floor 4",
+  "category": "duplex_lower",
+  "elevationFt": 41.5,
+  "heightFt": 10.0,
+  "liftAccess": {
+    "mode": "private_family",
+    "openingSide": "south",
+    "cardRestricted": true,
+    "description": "Private card-authorized family access opening directly West/South into the 4F Dining/Foyer/Living zone. North corridor wall is sealed solid."
+  },
+  "slabs": [
+    {
+      "id": "main_slab",
+      "polygonFt": [
+        [
+          0.993,
+          0.0
+        ],
+        [
+          32.865,
+          0.0
+        ],
+        [
+          32.865,
+          38.368
+        ],
+        [
+          0.993,
+          38.368
+        ]
+      ]
+    },
+    {
+      "id": "balcony_slab",
+      "polygonFt": [
+        [
+          -2.158,
+          28.027
+        ],
+        [
+          0.993,
+          28.027
+        ],
+        [
+          0.993,
+          38.368
+        ],
+        [
+          -2.158,
+          38.368
+        ]
+      ]
+    }
+  ],
+  "slabOpenings": [
+    {
+      "id": "main_stair_void",
+      "x1": 25.862,
+      "y1": 28.2,
+      "x2": 32.365,
+      "y2": 37.868
+    },
+    {
+      "id": "lift_shaft_void",
+      "x1": 23.369,
+      "y1": 12.707,
+      "x2": 28.363,
+      "y2": 17.702
+    }
+  ],
+  "walls": [
+    {
+      "id": "ext_west_main",
+      "x1": 0.993,
+      "y1": 37.868,
+      "x2": 32.865,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "W",
+          "startFt": 4.5,
+          "endFt": 9.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 16.5,
+          "endFt": 22.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        },
+        {
+          "type": "W1",
+          "startFt": 27.6,
+          "endFt": 30.6,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "balcony_west",
+      "x1": -2.158,
+      "y1": 38.032,
+      "x2": 0.993,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "balcony_south",
+      "x1": -2.158,
+      "y1": 28.027,
+      "x2": -1.822,
+      "y2": 38.032,
+      "isExterior": true,
+      "kind": "railing",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "balcony_east",
+      "x1": -2.158,
+      "y1": 28.027,
+      "x2": 0.993,
+      "y2": 28.363,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "ext_north",
+      "x1": 32.365,
+      "y1": 0.0,
+      "x2": 32.865,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 13.0,
+          "endFt": 17.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "V_LOUVER",
+          "startFt": 21.0,
+          "endFt": 25.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "ext_east_main",
+      "x1": 0.993,
+      "y1": 0.0,
+      "x2": 32.365,
+      "y2": 0.5,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V",
+          "startFt": 5.5,
+          "endFt": 8.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 5.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 20.0,
+          "endFt": 24.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        },
+        {
+          "type": "W",
+          "startFt": 29.3,
+          "endFt": 31.9,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "ext_south_main",
+      "x1": 0.993,
+      "y1": 0.5,
+      "x2": 1.493,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 1.2,
+          "endFt": 3.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.5,
+          "headFt": 7.0
+        },
+        {
+          "type": "KW",
+          "startFt": 5.5,
+          "endFt": 10.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.5,
+          "headFt": 7.0
+        },
+        {
+          "type": "W1",
+          "startFt": 15.0,
+          "endFt": 20.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.5
+        },
+        {
+          "type": "V",
+          "startFt": 24.0,
+          "endFt": 26.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 5.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "D",
+          "startFt": 28.363,
+          "endFt": 31.365,
+          "swing": "out",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 32.5,
+          "endFt": 36.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        }
+      ]
+    },
+    {
+      "id": "4f_bed_liv_div",
+      "x1": 13.491,
+      "y1": 27.348,
+      "x2": 13.827,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_bed_bot_wall",
+      "x1": 1.493,
+      "y1": 27.348,
+      "x2": 13.491,
+      "y2": 27.699,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D1",
+          "startFt": 7.66,
+          "endFt": 10.161,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "D",
+          "startFt": 10.497,
+          "endFt": 13.491,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "4f_atoil_right",
+      "x1": 10.161,
+      "y1": 22.532,
+      "x2": 10.497,
+      "y2": 27.348,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_atoil_bot",
+      "x1": 1.493,
+      "y1": 22.532,
+      "x2": 10.161,
+      "y2": 22.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_kit_stair_div",
+      "x1": 1.493,
+      "y1": 12.035,
+      "x2": 9.497,
+      "y2": 12.371,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_kit_util_div",
+      "x1": 1.493,
+      "y1": 3.494,
+      "x2": 13.491,
+      "y2": 3.994,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 10.497,
+          "endFt": 13.491,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "4f_pooja_left",
+      "x1": 13.491,
+      "y1": 0.5,
+      "x2": 13.827,
+      "y2": 6.831,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_pooja_right",
+      "x1": 17.829,
+      "y1": 0.5,
+      "x2": 18.157,
+      "y2": 6.831,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_pooja_nib_l",
+      "x1": 13.827,
+      "y1": 6.495,
+      "x2": 14.327,
+      "y2": 6.831,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_pooja_nib_r",
+      "x1": 17.329,
+      "y1": 6.495,
+      "x2": 17.829,
+      "y2": 6.831,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_liv_stair_wall",
+      "x1": 25.362,
+      "y1": 18.202,
+      "x2": 25.862,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_south_wall",
+      "x1": 22.868,
+      "y1": 12.207,
+      "x2": 23.369,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "LIFT",
+          "startFt": 13.708,
+          "endFt": 16.955,
+          "swing": "slide",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "lift_west_wall",
+      "x1": 23.369,
+      "y1": 17.702,
+      "x2": 28.864,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_east_wall",
+      "x1": 23.369,
+      "y1": 12.207,
+      "x2": 28.363,
+      "y2": 12.707,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_north_wall",
+      "x1": 28.363,
+      "y1": 12.207,
+      "x2": 28.864,
+      "y2": 17.702,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "4f_foyer_corr_div",
+      "x1": 28.363,
+      "y1": 0.5,
+      "x2": 28.864,
+      "y2": 12.207,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "MD",
+          "startFt": 0.5,
+          "endFt": 3.994,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "f4_balcony",
+      "name": "4F Balcony",
+      "unit": "Family Duplex (Lower)",
+      "type": "balcony",
+      "boundsFt": [
+        -1.822,
+        28.363,
+        0.993,
+        38.032
+      ],
+      "labelPosFt": [
+        -0.4,
+        33.2
+      ]
+    },
+    {
+      "id": "f4_bedroom",
+      "name": "4F Guest Bedroom",
+      "unit": "Family Duplex (Lower)",
+      "type": "bedroom",
+      "boundsFt": [
+        1.493,
+        27.699,
+        13.491,
+        37.868
+      ],
+      "labelPosFt": [
+        7.5,
+        32.8
+      ]
+    },
+    {
+      "id": "f4_atoilet",
+      "name": "4F Attached Toilet",
+      "unit": "Family Duplex (Lower)",
+      "type": "bathroom",
+      "boundsFt": [
+        1.493,
+        22.868,
+        10.161,
+        27.37
+      ],
+      "labelPosFt": [
+        5.8,
+        25.1
+      ]
+    },
+    {
+      "id": "f4_living",
+      "name": "4F Main Living Room",
+      "unit": "Family Duplex (Lower)",
+      "type": "living",
+      "boundsFt": [
+        13.827,
+        18.202,
+        25.362,
+        37.868
+      ],
+      "labelPosFt": [
+        19.6,
+        28.0
+      ]
+    },
+    {
+      "id": "f4_passage",
+      "name": "4F Bedroom Gallery",
+      "unit": "Family Duplex (Lower)",
+      "type": "living",
+      "boundsFt": [
+        10.497,
+        22.532,
+        13.827,
+        27.348
+      ],
+      "labelPosFt": [
+        12.1,
+        24.9
+      ]
+    },
+    {
+      "id": "f4_dining",
+      "name": "4F Dining & Atrium",
+      "unit": "Family Duplex (Lower)",
+      "type": "dining",
+      "boundsFt": [
+        9.497,
+        12.207,
+        22.868,
+        22.532
+      ],
+      "labelPosFt": [
+        16.5,
+        17.5
+      ]
+    },
+    {
+      "id": "f4_hall",
+      "name": "4F Central Hall",
+      "unit": "Family Duplex (Lower)",
+      "type": "living",
+      "boundsFt": [
+        13.491,
+        6.831,
+        18.157,
+        12.207
+      ],
+      "labelPosFt": [
+        15.8,
+        9.5
+      ]
+    },
+    {
+      "id": "f4_kitchen",
+      "name": "4F Modular Kitchen",
+      "unit": "Family Duplex (Lower)",
+      "type": "kitchen",
+      "boundsFt": [
+        1.493,
+        3.994,
+        13.491,
+        12.035
+      ],
+      "labelPosFt": [
+        7.5,
+        8.0
+      ]
+    },
+    {
+      "id": "f4_utility",
+      "name": "4F Utility",
+      "unit": "Family Duplex (Lower)",
+      "type": "utility",
+      "boundsFt": [
+        1.493,
+        0.5,
+        13.491,
+        3.494
+      ],
+      "labelPosFt": [
+        7.5,
+        2.0
+      ]
+    },
+    {
+      "id": "f4_pooja",
+      "name": "4F Pooja Room",
+      "unit": "Family Duplex (Lower)",
+      "type": "pooja",
+      "boundsFt": [
+        13.827,
+        0.5,
+        17.829,
+        6.495
+      ],
+      "labelPosFt": [
+        15.8,
+        3.5
+      ]
+    },
+    {
+      "id": "f4_foyer",
+      "name": "4F Private Foyer",
+      "unit": "Family Duplex (Lower)",
+      "type": "foyer",
+      "boundsFt": [
+        18.157,
+        0.5,
+        28.363,
+        12.207
+      ],
+      "labelPosFt": [
+        23.3,
+        6.3
+      ]
+    },
+    {
+      "id": "f4_common_corridor",
+      "name": "4F Common Landing",
+      "unit": "Common",
+      "type": "corridor",
+      "boundsFt": [
+        25.862,
+        0.5,
+        32.365,
+        37.868
+      ],
+      "labelPosFt": [
+        30.6,
+        15.3
+      ]
+    },
+    {
+      "id": "f4_lift_shaft",
+      "name": "Lift (Private Family Access)",
+      "unit": "Family Duplex (Lower)",
+      "type": "lift",
+      "boundsFt": [
+        23.369,
+        12.707,
+        28.363,
+        17.702
+      ],
+      "labelPosFt": [
+        25.9,
+        15.2
+      ]
+    }
+  ],
+  "staircases": [
+    {
+      "id": "duplex_stair_4_5",
+      "kind": "duplex_u",
+      "x1": 1.493,
+      "y1": 12.371,
+      "x2": 9.497,
+      "y2": 22.532,
+      "landingX1": 1.493,
+      "landingX2": 4.495,
+      "flightWidthFt": 3.0,
+      "wellY1": 15.371,
+      "wellY2": 19.532,
+      "wellX1": 4.495,
+      "wellX2": 14.827,
+      "risers": 18,
+      "goesUp": true
+    }
+  ],
+  "kitchenCounters": [
+    {
+      "id": "4f_kit_counter",
+      "segments": [
+        [
+          1.493,
+          3.994,
+          3.493,
+          12.035
+        ],
+        [
+          3.493,
+          3.994,
+          10.497,
+          5.994
+        ]
+      ]
+    }
+  ]
+}
