@@ -1,0 +1,968 @@
+{
+  "floorNumber": 2,
+  "label": "2nd Floor \u2014 Rental (1BHK + 2BHK)",
+  "shortLabel": "Floor 2",
+  "category": "rental",
+  "elevationFt": 21.5,
+  "heightFt": 10.0,
+  "liftAccess": {
+    "mode": "common_rental",
+    "openingSide": "north",
+    "cardRestricted": false,
+    "description": "Opens North into the 3'-6\" common rental corridor serving 1BHK and 2BHK."
+  },
+  "slabs": [
+    {
+      "id": "main_slab",
+      "polygonFt": [
+        [
+          0.993,
+          0.0
+        ],
+        [
+          32.865,
+          0.0
+        ],
+        [
+          32.865,
+          38.368
+        ],
+        [
+          0.993,
+          38.368
+        ]
+      ]
+    },
+    {
+      "id": "balcony_slab",
+      "polygonFt": [
+        [
+          -2.173,
+          28.027
+        ],
+        [
+          0.993,
+          28.027
+        ],
+        [
+          0.993,
+          38.368
+        ],
+        [
+          -2.173,
+          38.368
+        ]
+      ]
+    },
+    {
+      "id": "utility_slab",
+      "polygonFt": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.993,
+          0.0
+        ],
+        [
+          0.993,
+          6.04
+        ],
+        [
+          0.0,
+          6.04
+        ]
+      ]
+    }
+  ],
+  "slabOpenings": [
+    {
+      "id": "main_stair_void",
+      "x1": 25.862,
+      "y1": 28.2,
+      "x2": 32.365,
+      "y2": 37.868
+    },
+    {
+      "id": "lift_shaft_void",
+      "x1": 23.369,
+      "y1": 12.707,
+      "x2": 28.363,
+      "y2": 17.702
+    }
+  ],
+  "walls": [
+    {
+      "id": "ext_west_main",
+      "x1": 0.993,
+      "y1": 37.868,
+      "x2": 32.865,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "W",
+          "startFt": 4.5,
+          "endFt": 9.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "V",
+          "startFt": 20.8,
+          "endFt": 22.8,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 5.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W1",
+          "startFt": 27.6,
+          "endFt": 30.6,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "balcony_west",
+      "x1": -2.173,
+      "y1": 38.032,
+      "x2": 0.993,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "balcony_south",
+      "x1": -2.173,
+      "y1": 28.027,
+      "x2": -1.837,
+      "y2": 38.032,
+      "isExterior": true,
+      "kind": "railing",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "balcony_east",
+      "x1": -2.173,
+      "y1": 28.027,
+      "x2": 0.993,
+      "y2": 28.363,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "ext_north",
+      "x1": 32.365,
+      "y1": 0.0,
+      "x2": 32.865,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 13.0,
+          "endFt": 17.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "V_LOUVER",
+          "startFt": 21.0,
+          "endFt": 25.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "ext_east_main",
+      "x1": 3.83,
+      "y1": 0.0,
+      "x2": 32.365,
+      "y2": 0.5,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "KW",
+          "startFt": 6.5,
+          "endFt": 10.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.5,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 16.5,
+          "endFt": 22.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        },
+        {
+          "type": "W",
+          "startFt": 24.0,
+          "endFt": 27.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 29.3,
+          "endFt": 31.9,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        }
+      ]
+    },
+    {
+      "id": "util_east",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 3.83,
+      "y2": 0.329,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 0.8,
+          "endFt": 2.8,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.5,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "util_south",
+      "x1": 0.0,
+      "y1": 0.329,
+      "x2": 0.329,
+      "y2": 5.704,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 1.5,
+          "endFt": 4.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.5,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "util_west",
+      "x1": 0.0,
+      "y1": 5.704,
+      "x2": 0.993,
+      "y2": 6.04,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "ext_south_main",
+      "x1": 0.993,
+      "y1": 6.04,
+      "x2": 1.493,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V",
+          "startFt": 7.8,
+          "endFt": 9.8,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 5.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W",
+          "startFt": 15.0,
+          "endFt": 19.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "KW",
+          "startFt": 24.0,
+          "endFt": 27.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 3.5,
+          "headFt": 7.0
+        },
+        {
+          "type": "D",
+          "startFt": 28.363,
+          "endFt": 31.365,
+          "swing": "out",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 32.5,
+          "endFt": 36.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        }
+      ]
+    },
+    {
+      "id": "party_1bhk_2bhk",
+      "x1": 1.493,
+      "y1": 22.532,
+      "x2": 25.862,
+      "y2": 23.033,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "1bhk_bed_kit_div",
+      "x1": 1.493,
+      "y1": 28.027,
+      "x2": 13.491,
+      "y2": 28.363,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 10.497,
+          "endFt": 13.491,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "1bhk_bed_liv_div",
+      "x1": 13.491,
+      "y1": 28.027,
+      "x2": 13.827,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "1bhk_ctoil_bot",
+      "x1": 18.03,
+      "y1": 33.537,
+      "x2": 25.362,
+      "y2": 33.866,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D1",
+          "startFt": 18.366,
+          "endFt": 20.866,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "1bhk_ctoil_left",
+      "x1": 18.03,
+      "y1": 33.866,
+      "x2": 18.366,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "stair_west_wall",
+      "x1": 25.362,
+      "y1": 18.202,
+      "x2": 25.862,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "MD",
+          "startFt": 23.033,
+          "endFt": 26.534,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "lift_south_wall",
+      "x1": 22.868,
+      "y1": 12.207,
+      "x2": 23.369,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_west_wall",
+      "x1": 23.369,
+      "y1": 17.702,
+      "x2": 28.864,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_east_wall",
+      "x1": 23.369,
+      "y1": 12.207,
+      "x2": 28.363,
+      "y2": 12.707,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_north_wall",
+      "x1": 28.363,
+      "y1": 12.207,
+      "x2": 28.864,
+      "y2": 17.702,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "LIFT",
+          "startFt": 13.708,
+          "endFt": 16.955,
+          "swing": "slide",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "2bhk_corridor_div",
+      "x1": 28.363,
+      "y1": 0.5,
+      "x2": 28.864,
+      "y2": 12.207,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "MD",
+          "startFt": 8.541,
+          "endFt": 12.035,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "2bhk_bed_div",
+      "x1": 13.491,
+      "y1": 12.035,
+      "x2": 13.827,
+      "y2": 22.532,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "2bhk_mid_horiz",
+      "x1": 1.493,
+      "y1": 12.035,
+      "x2": 22.868,
+      "y2": 12.371,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D1",
+          "startFt": 2.994,
+          "endFt": 5.495,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "D",
+          "startFt": 10.497,
+          "endFt": 13.491,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "D",
+          "startFt": 13.827,
+          "endFt": 16.828,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "2bhk_toil_div",
+      "x1": 5.495,
+      "y1": 6.04,
+      "x2": 5.831,
+      "y2": 12.035,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "2bhk_ctoil_right",
+      "x1": 10.161,
+      "y1": 6.04,
+      "x2": 10.497,
+      "y2": 12.035,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D1",
+          "startFt": 9.542,
+          "endFt": 12.035,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "2bhk_toil_kit_div",
+      "x1": 1.493,
+      "y1": 5.704,
+      "x2": 10.497,
+      "y2": 6.04,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "2bhk_util_kit_div",
+      "x1": 3.33,
+      "y1": 0.329,
+      "x2": 3.83,
+      "y2": 5.704,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 2.538,
+          "endFt": 5.54,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "f2_1bhk_balcony",
+      "name": "1BHK Balcony",
+      "unit": "1BHK (Apt A)",
+      "type": "balcony",
+      "boundsFt": [
+        -1.837,
+        28.363,
+        0.993,
+        38.032
+      ],
+      "labelPosFt": [
+        -0.4,
+        33.2
+      ]
+    },
+    {
+      "id": "f2_1bhk_bed",
+      "name": "1BHK Bedroom",
+      "unit": "1BHK (Apt A)",
+      "type": "bedroom",
+      "boundsFt": [
+        1.493,
+        28.363,
+        13.491,
+        37.868
+      ],
+      "labelPosFt": [
+        7.5,
+        33.1
+      ]
+    },
+    {
+      "id": "f2_1bhk_kitchen",
+      "name": "1BHK Kitchen",
+      "unit": "1BHK (Apt A)",
+      "type": "kitchen",
+      "boundsFt": [
+        1.493,
+        23.033,
+        13.491,
+        28.027
+      ],
+      "labelPosFt": [
+        7.5,
+        25.5
+      ]
+    },
+    {
+      "id": "f2_1bhk_living",
+      "name": "1BHK Living",
+      "unit": "1BHK (Apt A)",
+      "type": "living",
+      "boundsFt": [
+        13.827,
+        23.033,
+        25.362,
+        33.537
+      ],
+      "labelPosFt": [
+        19.6,
+        28.3
+      ]
+    },
+    {
+      "id": "f2_1bhk_vanity",
+      "name": "1BHK Wash Basin Alcove",
+      "unit": "1BHK (Apt A)",
+      "type": "living",
+      "boundsFt": [
+        13.827,
+        33.537,
+        18.03,
+        37.868
+      ],
+      "labelPosFt": [
+        15.9,
+        35.7
+      ]
+    },
+    {
+      "id": "f2_1bhk_toilet",
+      "name": "1BHK C.Toilet",
+      "unit": "1BHK (Apt A)",
+      "type": "bathroom",
+      "boundsFt": [
+        18.366,
+        33.866,
+        25.362,
+        37.868
+      ],
+      "labelPosFt": [
+        21.8,
+        35.9
+      ]
+    },
+    {
+      "id": "f2_2bhk_mbed",
+      "name": "2BHK Master Bedroom",
+      "unit": "2BHK (Apt B)",
+      "type": "master_bedroom",
+      "boundsFt": [
+        1.493,
+        12.371,
+        13.491,
+        22.532
+      ],
+      "labelPosFt": [
+        7.5,
+        17.5
+      ]
+    },
+    {
+      "id": "f2_2bhk_cbed",
+      "name": "2BHK Children's Bedroom",
+      "unit": "2BHK (Apt B)",
+      "type": "child_bedroom",
+      "boundsFt": [
+        13.827,
+        12.371,
+        22.868,
+        22.532
+      ],
+      "labelPosFt": [
+        18.3,
+        18.2
+      ]
+    },
+    {
+      "id": "f2_2bhk_cbed_alcove",
+      "name": "2BHK Children's Study Alcove",
+      "unit": "2BHK (Apt B)",
+      "type": "child_bedroom",
+      "boundsFt": [
+        22.868,
+        18.202,
+        25.362,
+        22.532
+      ],
+      "labelPosFt": [
+        24.1,
+        20.4
+      ]
+    },
+    {
+      "id": "f2_2bhk_atoilet",
+      "name": "2BHK A.Toilet",
+      "unit": "2BHK (Apt B)",
+      "type": "bathroom",
+      "boundsFt": [
+        1.493,
+        6.04,
+        5.495,
+        12.035
+      ],
+      "labelPosFt": [
+        3.5,
+        9.0
+      ]
+    },
+    {
+      "id": "f2_2bhk_ctoilet",
+      "name": "2BHK C.Toilet",
+      "unit": "2BHK (Apt B)",
+      "type": "bathroom",
+      "boundsFt": [
+        5.831,
+        6.04,
+        10.161,
+        12.035
+      ],
+      "labelPosFt": [
+        8.0,
+        9.0
+      ]
+    },
+    {
+      "id": "f2_2bhk_utility",
+      "name": "2BHK Utility",
+      "unit": "2BHK (Apt B)",
+      "type": "utility",
+      "boundsFt": [
+        0.329,
+        0.329,
+        3.33,
+        5.704
+      ],
+      "labelPosFt": [
+        1.8,
+        3.0
+      ]
+    },
+    {
+      "id": "f2_2bhk_kitchen",
+      "name": "2BHK Kitchen",
+      "unit": "2BHK (Apt B)",
+      "type": "kitchen",
+      "boundsFt": [
+        3.83,
+        0.5,
+        13.491,
+        5.704
+      ],
+      "labelPosFt": [
+        8.6,
+        3.1
+      ]
+    },
+    {
+      "id": "f2_2bhk_passage",
+      "name": "2BHK Passage",
+      "unit": "2BHK (Apt B)",
+      "type": "living",
+      "boundsFt": [
+        10.497,
+        5.704,
+        13.491,
+        12.035
+      ],
+      "labelPosFt": [
+        12.0,
+        8.9
+      ]
+    },
+    {
+      "id": "f2_2bhk_living",
+      "name": "2BHK Living",
+      "unit": "2BHK (Apt B)",
+      "type": "living",
+      "boundsFt": [
+        13.491,
+        0.5,
+        28.363,
+        12.035
+      ],
+      "labelPosFt": [
+        21.0,
+        6.3
+      ]
+    },
+    {
+      "id": "f2_common_corridor",
+      "name": "Common Lift & Stair Lobby",
+      "unit": "Common",
+      "type": "corridor",
+      "boundsFt": [
+        25.862,
+        0.5,
+        32.365,
+        37.868
+      ],
+      "labelPosFt": [
+        30.6,
+        15.3
+      ]
+    },
+    {
+      "id": "f2_lift_shaft",
+      "name": "Lift (Common Access)",
+      "unit": "Common",
+      "type": "lift",
+      "boundsFt": [
+        23.369,
+        12.707,
+        28.363,
+        17.702
+      ],
+      "labelPosFt": [
+        25.9,
+        15.2
+      ]
+    }
+  ],
+  "staircases": [
+    {
+      "id": "main_stair_2",
+      "kind": "main_dogleg",
+      "x1": 25.862,
+      "y1": 28.2,
+      "x2": 32.365,
+      "y2": 37.868,
+      "halfLandingY1": 34.868,
+      "halfLandingY2": 37.868,
+      "flightWidthFt": 3.0,
+      "gapFt": 0.5,
+      "risers": 18,
+      "goesUp": true
+    }
+  ],
+  "kitchenCounters": [
+    {
+      "id": "1bhk_kit_counter",
+      "segments": [
+        [
+          1.493,
+          23.033,
+          11.827,
+          25.033
+        ],
+        [
+          1.493,
+          25.033,
+          3.493,
+          28.027
+        ]
+      ]
+    },
+    {
+      "id": "2bhk_kit_counter",
+      "segments": [
+        [
+          3.83,
+          0.5,
+          13.491,
+          2.5
+        ],
+        [
+          3.83,
+          2.5,
+          5.83,
+          5.704
+        ]
+      ]
+    }
+  ]
+}
