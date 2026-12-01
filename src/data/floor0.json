@@ -1,0 +1,397 @@
+{
+  "floorNumber": 0,
+  "label": "Ground Floor — Stilt Parking, Garage & North Entrance",
+  "shortLabel": "Ground",
+  "category": "ground_parking",
+  "elevationFt": 1.5,
+  "heightFt": 10.0,
+  "liftAccess": {
+    "mode": "common_ground",
+    "openingSide": "north",
+    "cardRestricted": false,
+    "description": "Ground-floor elevator lobby opening North (+X) beside the North-facing main entrance foyer and common dog-leg stair."
+  },
+  "slabs": [
+    {
+      "id": "main_slab",
+      "polygonFt": [
+        [0.993, 0.0],
+        [32.865, 0.0],
+        [32.865, 38.368],
+        [0.993, 38.368]
+      ]
+    },
+    {
+      "id": "utility_slab",
+      "polygonFt": [
+        [0.0, 0.0],
+        [0.993, 0.0],
+        [0.993, 6.04],
+        [0.0, 6.04]
+      ]
+    }
+  ],
+  "slabOpenings": [
+    {
+      "id": "lift_shaft_void",
+      "x1": 23.369,
+      "y1": 12.707,
+      "x2": 28.363,
+      "y2": 17.702
+    }
+  ],
+  "walls": [
+    {
+      "id": "g_west_rear",
+      "x1": 0.993,
+      "y1": 37.868,
+      "x2": 32.865,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 4.0,
+          "endFt": 11.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 6.0,
+          "headFt": 8.5
+        },
+        {
+          "type": "V_LOUVER",
+          "startFt": 14.5,
+          "endFt": 21.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 6.0,
+          "headFt": 8.5
+        },
+        {
+          "type": "W1",
+          "startFt": 27.6,
+          "endFt": 30.6,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "g_south_wall",
+      "x1": 0.993,
+      "y1": 0.5,
+      "x2": 1.493,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 7.5,
+          "endFt": 14.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 4.5,
+          "headFt": 8.2
+        },
+        {
+          "type": "V_LOUVER",
+          "startFt": 17.5,
+          "endFt": 24.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 4.5,
+          "headFt": 8.2
+        },
+        {
+          "type": "V_LOUVER",
+          "startFt": 27.5,
+          "endFt": 34.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 4.5,
+          "headFt": 8.2
+        }
+      ]
+    },
+    {
+      "id": "g_util_east",
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 1.493,
+      "y2": 0.329,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "g_north_corridor_ext",
+      "x1": 32.365,
+      "y1": 8.2,
+      "x2": 32.865,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V_LOUVER",
+          "startFt": 12.0,
+          "endFt": 17.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 4.5,
+          "headFt": 7.5
+        },
+        {
+          "type": "V_LOUVER",
+          "startFt": 21.0,
+          "endFt": 25.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 4.5,
+          "headFt": 7.5
+        }
+      ]
+    },
+    {
+      "id": "g_foyer_east",
+      "x1": 22.868,
+      "y1": 0.0,
+      "x2": 28.864,
+      "y2": 0.5,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "W2",
+          "startFt": 24.0,
+          "endFt": 27.6,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 1.5,
+          "headFt": 7.5
+        }
+      ]
+    },
+    {
+      "id": "g_foyer_north_portal",
+      "x1": 28.363,
+      "y1": 0.5,
+      "x2": 28.864,
+      "y2": 8.2,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "MD",
+          "startFt": 3.5,
+          "endFt": 7.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "g_foyer_garage_div",
+      "x1": 22.368,
+      "y1": 0.5,
+      "x2": 22.868,
+      "y2": 12.207,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 3.5,
+          "endFt": 6.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "g_lift_south",
+      "x1": 22.868,
+      "y1": 12.207,
+      "x2": 23.369,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "g_lift_east",
+      "x1": 23.369,
+      "y1": 12.207,
+      "x2": 28.363,
+      "y2": 12.707,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "g_lift_west",
+      "x1": 23.369,
+      "y1": 17.702,
+      "x2": 28.363,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "g_lift_north",
+      "x1": 28.363,
+      "y1": 12.207,
+      "x2": 28.864,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "LIFT",
+          "startFt": 13.708,
+          "endFt": 16.955,
+          "swing": "slide",
+          "hinge": "center",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "g_corridor_garage_div",
+      "x1": 28.363,
+      "y1": 18.202,
+      "x2": 28.864,
+      "y2": 28.2,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "W",
+          "startFt": 19.2,
+          "endFt": 22.2,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "D",
+          "startFt": 23.8,
+          "endFt": 26.8,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "g_stair_divider",
+      "x1": 25.362,
+      "y1": 28.2,
+      "x2": 25.862,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    }
+  ],
+  "rooms": [
+    {
+      "id": "f0_north_porch",
+      "name": "North Entrance Porch",
+      "unit": "Common",
+      "type": "porch",
+      "boundsFt": [28.864, 0.0, 32.865, 8.2]
+    },
+    {
+      "id": "f0_main_foyer",
+      "name": "Ground Entrance Foyer",
+      "unit": "Common",
+      "type": "lobby_foyer",
+      "boundsFt": [22.868, 0.5, 28.363, 12.207]
+    },
+    {
+      "id": "f0_lift_corridor",
+      "name": "Ground Lift & Stair Lobby",
+      "unit": "Common",
+      "type": "corridor",
+      "boundsFt": [28.864, 8.2, 32.365, 28.2]
+    },
+    {
+      "id": "f0_drive_apron",
+      "name": "Stilt Driveway Apron",
+      "unit": "Parking",
+      "type": "garage",
+      "boundsFt": [1.493, 0.0, 22.368, 12.207]
+    },
+    {
+      "id": "f0_parking_garage",
+      "name": "Covered Stilt Parking Garage",
+      "unit": "Parking",
+      "type": "garage",
+      "boundsFt": [1.493, 12.207, 25.362, 37.868]
+    },
+    {
+      "id": "f0_stair_vestibule",
+      "name": "Stairwell & Lift Entrance Corridor",
+      "unit": "Common",
+      "type": "corridor",
+      "boundsFt": [25.362, 18.202, 28.363, 28.2]
+    },
+    {
+      "id": "f0_stair_well",
+      "name": "Main Stairwell (Ground Start)",
+      "unit": "Common",
+      "type": "staircase",
+      "boundsFt": [25.862, 28.2, 32.365, 37.868]
+    },
+    {
+      "id": "f0_lift_shaft",
+      "name": "Lift Shaft",
+      "unit": "Common",
+      "type": "lift",
+      "boundsFt": [23.369, 12.707, 28.363, 17.702]
+    }
+  ],
+  "staircases": [
+    {
+      "id": "main_dogleg_g",
+      "kind": "main_dogleg",
+      "x1": 25.862,
+      "x2": 32.365,
+      "y1": 28.2,
+      "y2": 37.868,
+      "halfLandingY1": 34.868,
+      "halfLandingY2": 37.868,
+      "flightWidthFt": 3.0,
+      "gapFt": 0.5,
+      "risers": 18,
+      "goesUp": true
+    }
+  ],
+  "kitchenCounters": []
+}
