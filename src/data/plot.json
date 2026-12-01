@@ -1,0 +1,43 @@
+{
+  "name": "FutureHouse3D \u2014 Mr. Seshaiah Residence, Bengaluru",
+  "scaleCadUnitsPerFoot": 133.940324,
+  "feetToMeters": 0.3048,
+  "originCad": [
+    1660.0,
+    770.0
+  ],
+  "compass": {
+    "positiveX": "North (Right of drawing)",
+    "negativeX": "South (Left of drawing)",
+    "positiveY": "West (Top of drawing)",
+    "negativeY": "East (Bottom of drawing / Street Front)"
+  },
+  "annotatedBoundaries": {
+    "topWestFt": 36.0,
+    "bottomEastFt": 33.0,
+    "leftSouthFt": 39.9583,
+    "rightNorthFt": 40.0
+  },
+  "verticesFt": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      33.0072,
+      0.0
+    ],
+    [
+      32.8728,
+      39.988
+    ],
+    [
+      -3.1208,
+      39.8461
+    ]
+  ],
+  "centerFt": [
+    15.6898,
+    19.9585
+  ]
+}
