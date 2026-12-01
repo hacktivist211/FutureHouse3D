@@ -1,0 +1,114 @@
+{
+  "floorToFloorHeightFt": 10.0,
+  "floorToFloorHeightM": 3.048,
+  "slabThicknessFt": 0.5,
+  "slabThicknessM": 0.1524,
+  "plinthHeightFt": 1.5,
+  "plinthHeightM": 0.4572,
+  "roofElevationFt": 61.5,
+  "clearCeilingHeightFt": 9.5,
+  "falseCeilingDropFt": 0.5,
+  "parapetHeightFt": 3.5,
+  "terraceParapetHeightFt": 3.5,
+  "cutawayHeightFt": 3.75,
+  "exteriorWallThicknessFt": 0.5,
+  "interiorWallThicknessFt": 0.3333,
+  "doorHeightsFt": {
+    "MD": 7.0,
+    "D": 7.0,
+    "D1": 7.0,
+    "LIFT": 7.0
+  },
+  "openingsSchedule": {
+    "W": {
+      "description": "Living / Bedroom Window",
+      "sillFt": 2.0,
+      "headFt": 7.0,
+      "defaultWidthFt": 4.5,
+      "classification": "cill_documented_size_assumed"
+    },
+    "W1": {
+      "description": "Staircase / Narrow Window",
+      "sillFt": 2.0,
+      "headFt": 7.0,
+      "defaultWidthFt": 3.0,
+      "classification": "cill_documented_size_assumed"
+    },
+    "KW": {
+      "description": "Kitchen Window",
+      "sillFt": 3.5,
+      "headFt": 7.0,
+      "defaultWidthFt": 4.0,
+      "classification": "cill_documented_size_assumed"
+    },
+    "W2": {
+      "description": "Full-Height Window",
+      "sillFt": 0.0,
+      "headFt": 7.5,
+      "defaultWidthFt": 5.0,
+      "classification": "cill_documented_size_assumed"
+    },
+    "V": {
+      "description": "Bathroom Ventilator",
+      "sillFt": 5.0,
+      "headFt": 7.0,
+      "defaultWidthFt": 2.0,
+      "classification": "cill_documented_size_assumed"
+    },
+    "MD": {
+      "description": "Main Door",
+      "sillFt": 0.0,
+      "headFt": 7.0,
+      "openingWidthFt": 3.5,
+      "classification": "width_documented_height_assumed"
+    },
+    "D": {
+      "description": "Bedroom / Utility / Balcony Door",
+      "sillFt": 0.0,
+      "headFt": 7.0,
+      "openingWidthFt": 3.0,
+      "classification": "width_documented_height_assumed"
+    },
+    "D1": {
+      "description": "Bathroom Door",
+      "sillFt": 0.0,
+      "headFt": 7.0,
+      "openingWidthFt": 2.5,
+      "classification": "width_documented_height_assumed"
+    },
+    "LIFT": {
+      "description": "Lift Landing Door",
+      "sillFt": 0.0,
+      "headFt": 7.0,
+      "openingWidthFt": 3.25,
+      "classification": "width_documented_height_assumed"
+    }
+  },
+  "liftShaft": {
+    "outerX1Ft": 22.868,
+    "outerX2Ft": 28.864,
+    "innerX1Ft": 23.369,
+    "innerX2Ft": 28.363,
+    "outerY1Ft": 12.207,
+    "outerY2Ft": 18.202,
+    "innerY1Ft": 12.707,
+    "innerY2Ft": 17.702,
+    "clearWidthFt": 5.0,
+    "clearDepthFt": 5.0,
+    "doorStartYFt": 13.708,
+    "doorEndYFt": 16.955,
+    "doorWidthFt": 3.247
+  },
+  "palette": {
+    "style": "Modern Minimalism",
+    "creamPlaster": "#f3eee6",
+    "warmIvory": "#ece4d7",
+    "exteriorLimestone": "#e7dfd1",
+    "marbleCrema": "#efe9df",
+    "woodTeak": "#9c7450",
+    "woodOak": "#b89572",
+    "champagne": "#c4a77d",
+    "bronze": "#6d5843",
+    "darkCharcoal": "#2e2b27"
+  }
+}
