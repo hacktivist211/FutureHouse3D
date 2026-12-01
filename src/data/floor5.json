@@ -1,0 +1,796 @@
+{
+  "floorNumber": 5,
+  "label": "5th Floor \u2014 Family Duplex (Upper)",
+  "shortLabel": "Floor 5",
+  "category": "duplex_upper",
+  "elevationFt": 51.5,
+  "heightFt": 10.0,
+  "liftAccess": {
+    "mode": "private_family",
+    "openingSide": "south",
+    "cardRestricted": true,
+    "description": "Private card-authorized family access opening directly West/South into the 5F Family Lounge. North wall facing Sit-Out passage is sealed solid."
+  },
+  "slabs": [
+    {
+      "id": "main_slab",
+      "polygonFt": [
+        [
+          0.993,
+          0.0
+        ],
+        [
+          32.865,
+          0.0
+        ],
+        [
+          32.865,
+          38.368
+        ],
+        [
+          0.993,
+          38.368
+        ]
+      ]
+    },
+    {
+      "id": "balcony_slab",
+      "polygonFt": [
+        [
+          -2.158,
+          28.027
+        ],
+        [
+          0.993,
+          28.027
+        ],
+        [
+          0.993,
+          38.368
+        ],
+        [
+          -2.158,
+          38.368
+        ]
+      ]
+    }
+  ],
+  "slabOpenings": [
+    {
+      "id": "duplex_stair_void",
+      "x1": 1.493,
+      "y1": 12.371,
+      "x2": 9.497,
+      "y2": 22.532
+    },
+    {
+      "id": "duplex_atrium_void",
+      "x1": 9.497,
+      "y1": 15.371,
+      "x2": 14.827,
+      "y2": 19.532
+    },
+    {
+      "id": "lift_shaft_void",
+      "x1": 23.369,
+      "y1": 12.707,
+      "x2": 28.363,
+      "y2": 17.702
+    }
+  ],
+  "voidBalustrades": [
+    {
+      "x1": 9.497,
+      "y1": 12.371,
+      "x2": 9.497,
+      "y2": 15.371
+    },
+    {
+      "x1": 9.497,
+      "y1": 15.371,
+      "x2": 14.827,
+      "y2": 15.371
+    },
+    {
+      "x1": 14.827,
+      "y1": 15.371,
+      "x2": 14.827,
+      "y2": 19.532
+    },
+    {
+      "x1": 9.497,
+      "y1": 19.532,
+      "x2": 14.827,
+      "y2": 19.532
+    }
+  ],
+  "walls": [
+    {
+      "id": "ext_west_main",
+      "x1": 0.993,
+      "y1": 37.868,
+      "x2": 31.365,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "W",
+          "startFt": 6.5,
+          "endFt": 11.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "V",
+          "startFt": 18.5,
+          "endFt": 20.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 5.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "ht_setback_west",
+      "x1": 31.365,
+      "y1": 37.868,
+      "x2": 32.865,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 1.5,
+      "openings": []
+    },
+    {
+      "id": "ht_setback_north",
+      "x1": 32.365,
+      "y1": 23.033,
+      "x2": 32.865,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 1.5,
+      "openings": []
+    },
+    {
+      "id": "ht_setback_east",
+      "x1": 31.365,
+      "y1": 22.532,
+      "x2": 32.865,
+      "y2": 23.033,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 1.5,
+      "openings": []
+    },
+    {
+      "id": "balcony_west",
+      "x1": -2.158,
+      "y1": 38.032,
+      "x2": 0.993,
+      "y2": 38.368,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "balcony_south",
+      "x1": -2.158,
+      "y1": 28.027,
+      "x2": -1.822,
+      "y2": 38.032,
+      "isExterior": true,
+      "kind": "railing",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "balcony_east",
+      "x1": -2.158,
+      "y1": 28.027,
+      "x2": 0.993,
+      "y2": 28.363,
+      "isExterior": true,
+      "kind": "parapet",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "5f_ht_north",
+      "x1": 30.864,
+      "y1": 23.033,
+      "x2": 31.365,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "sitout_north_rail",
+      "x1": 32.365,
+      "y1": 0.0,
+      "x2": 32.865,
+      "y2": 22.532,
+      "isExterior": true,
+      "kind": "railing",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "sitout_east_rail",
+      "x1": 23.369,
+      "y1": 0.0,
+      "x2": 32.365,
+      "y2": 0.5,
+      "isExterior": true,
+      "kind": "railing",
+      "heightFt": 3.5,
+      "openings": []
+    },
+    {
+      "id": "sitout_west_cap",
+      "x1": 28.864,
+      "y1": 22.532,
+      "x2": 32.365,
+      "y2": 23.033,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "ext_east_main",
+      "x1": 0.993,
+      "y1": 0.0,
+      "x2": 23.369,
+      "y2": 0.5,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V",
+          "startFt": 3.8,
+          "endFt": 5.8,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 5.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 12.5,
+          "endFt": 18.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        }
+      ]
+    },
+    {
+      "id": "ext_south_main",
+      "x1": 0.993,
+      "y1": 0.5,
+      "x2": 1.493,
+      "y2": 37.868,
+      "isExterior": true,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "V",
+          "startFt": 2.0,
+          "endFt": 4.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 5.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W1",
+          "startFt": 15.0,
+          "endFt": 20.0,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 2.0,
+          "headFt": 7.5
+        },
+        {
+          "type": "D",
+          "startFt": 28.363,
+          "endFt": 31.365,
+          "swing": "out",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        },
+        {
+          "type": "W2",
+          "startFt": 32.5,
+          "endFt": 36.5,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.5
+        }
+      ]
+    },
+    {
+      "id": "5f_mbed_toil_div",
+      "x1": 16.492,
+      "y1": 30.536,
+      "x2": 16.828,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_mbed_ward_stub",
+      "x1": 16.492,
+      "y1": 22.868,
+      "x2": 16.828,
+      "y2": 28.035,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_matoil_bot",
+      "x1": 16.828,
+      "y1": 30.536,
+      "x2": 22.368,
+      "y2": 30.864,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D1",
+          "startFt": 16.828,
+          "endFt": 19.322,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "5f_ward_ht_div",
+      "x1": 22.368,
+      "y1": 22.532,
+      "x2": 22.868,
+      "y2": 37.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_lounge_top_l",
+      "x1": 1.493,
+      "y1": 22.532,
+      "x2": 16.492,
+      "y2": 22.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 13.491,
+          "endFt": 16.492,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "5f_lounge_top_m",
+      "x1": 16.828,
+      "y1": 22.532,
+      "x2": 22.368,
+      "y2": 22.868,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_lounge_top_r",
+      "x1": 22.868,
+      "y1": 22.532,
+      "x2": 30.864,
+      "y2": 23.033,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 22.868,
+          "endFt": 25.862,
+          "swing": "in",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "5f_sitout_door_wall",
+      "x1": 28.363,
+      "y1": 18.202,
+      "x2": 28.864,
+      "y2": 22.532,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 18.202,
+          "endFt": 21.203,
+          "swing": "out",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "lift_south_wall",
+      "x1": 22.868,
+      "y1": 12.207,
+      "x2": 23.369,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "LIFT",
+          "startFt": 13.708,
+          "endFt": 16.955,
+          "swing": "slide",
+          "hinge": "min",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "lift_west_wall",
+      "x1": 23.369,
+      "y1": 17.702,
+      "x2": 28.864,
+      "y2": 18.202,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_east_wall",
+      "x1": 23.369,
+      "y1": 12.207,
+      "x2": 28.864,
+      "y2": 12.707,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "lift_north_wall",
+      "x1": 28.363,
+      "y1": 12.707,
+      "x2": 28.864,
+      "y2": 17.702,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_cbed_sitout_div",
+      "x1": 22.868,
+      "y1": 0.5,
+      "x2": 23.369,
+      "y2": 12.207,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_lounge_bot",
+      "x1": 1.493,
+      "y1": 12.035,
+      "x2": 22.868,
+      "y2": 12.371,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D",
+          "startFt": 19.867,
+          "endFt": 22.868,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    },
+    {
+      "id": "5f_cbed_toil_div",
+      "x1": 7.996,
+      "y1": 0.5,
+      "x2": 8.325,
+      "y2": 5.831,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_cbed_ward_stub",
+      "x1": 7.996,
+      "y1": 8.332,
+      "x2": 8.325,
+      "y2": 12.035,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": []
+    },
+    {
+      "id": "5f_catoil_top",
+      "x1": 1.493,
+      "y1": 5.495,
+      "x2": 7.996,
+      "y2": 5.831,
+      "isExterior": false,
+      "kind": "wall",
+      "heightFt": null,
+      "openings": [
+        {
+          "type": "D1",
+          "startFt": 5.495,
+          "endFt": 7.996,
+          "swing": "in",
+          "hinge": "max",
+          "sillFt": 0.0,
+          "headFt": 7.0
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "f5_balcony",
+      "name": "5F Master Balcony",
+      "unit": "Family Duplex (Upper)",
+      "type": "balcony",
+      "boundsFt": [
+        -1.822,
+        28.363,
+        0.993,
+        38.032
+      ],
+      "labelPosFt": [
+        -0.4,
+        33.2
+      ]
+    },
+    {
+      "id": "f5_mbed",
+      "name": "5F Master Bedroom",
+      "unit": "Family Duplex (Upper)",
+      "type": "master_bedroom",
+      "boundsFt": [
+        1.493,
+        22.868,
+        16.492,
+        37.868
+      ],
+      "labelPosFt": [
+        9.0,
+        30.4
+      ]
+    },
+    {
+      "id": "f5_mwardrobe",
+      "name": "5F Master Walk-in Wardrobe",
+      "unit": "Family Duplex (Upper)",
+      "type": "wardrobe",
+      "boundsFt": [
+        16.828,
+        22.868,
+        22.368,
+        30.536
+      ],
+      "labelPosFt": [
+        19.6,
+        26.7
+      ]
+    },
+    {
+      "id": "f5_matoil",
+      "name": "5F Master Attached Toilet",
+      "unit": "Family Duplex (Upper)",
+      "type": "bathroom",
+      "boundsFt": [
+        16.828,
+        30.864,
+        22.368,
+        37.868
+      ],
+      "labelPosFt": [
+        19.6,
+        34.4
+      ]
+    },
+    {
+      "id": "f5_hometheater",
+      "name": "5F Home Theatre",
+      "unit": "Family Duplex (Upper)",
+      "type": "home_theater",
+      "boundsFt": [
+        22.868,
+        23.033,
+        30.864,
+        37.868
+      ],
+      "labelPosFt": [
+        26.9,
+        30.4
+      ]
+    },
+    {
+      "id": "f5_lounge",
+      "name": "5F Family Lounge",
+      "unit": "Family Duplex (Upper)",
+      "type": "lounge",
+      "boundsFt": [
+        14.827,
+        12.371,
+        22.868,
+        22.532
+      ],
+      "labelPosFt": [
+        18.8,
+        17.5
+      ]
+    },
+    {
+      "id": "f5_lounge_lift_lobby",
+      "name": "5F Private Lift Lobby",
+      "unit": "Family Duplex (Upper)",
+      "type": "lounge",
+      "boundsFt": [
+        22.868,
+        18.202,
+        28.363,
+        22.532
+      ],
+      "labelPosFt": [
+        25.6,
+        20.4
+      ]
+    },
+    {
+      "id": "f5_cbed",
+      "name": "5F Children's Bedroom",
+      "unit": "Family Duplex (Upper)",
+      "type": "child_bedroom",
+      "boundsFt": [
+        8.325,
+        0.5,
+        22.868,
+        12.035
+      ],
+      "labelPosFt": [
+        15.6,
+        6.3
+      ]
+    },
+    {
+      "id": "f5_cwardrobe",
+      "name": "5F Children's Walk-in Wardrobe",
+      "unit": "Family Duplex (Upper)",
+      "type": "wardrobe",
+      "boundsFt": [
+        1.493,
+        5.831,
+        7.996,
+        12.035
+      ],
+      "labelPosFt": [
+        4.7,
+        8.9
+      ]
+    },
+    {
+      "id": "f5_catoil",
+      "name": "5F Children's Attached Toilet",
+      "unit": "Family Duplex (Upper)",
+      "type": "bathroom",
+      "boundsFt": [
+        1.493,
+        0.5,
+        7.996,
+        5.495
+      ],
+      "labelPosFt": [
+        4.7,
+        3.0
+      ]
+    },
+    {
+      "id": "f5_sitout",
+      "name": "5F Sit-Out Terrace",
+      "unit": "Family Duplex (Upper)",
+      "type": "sitout",
+      "boundsFt": [
+        23.369,
+        0.5,
+        32.365,
+        12.207
+      ],
+      "labelPosFt": [
+        27.9,
+        6.3
+      ]
+    },
+    {
+      "id": "f5_sitout_passage",
+      "name": "5F Sit-Out Deck Passage",
+      "unit": "Family Duplex (Upper)",
+      "type": "sitout",
+      "boundsFt": [
+        28.864,
+        12.207,
+        32.365,
+        22.532
+      ],
+      "labelPosFt": [
+        30.6,
+        17.4
+      ]
+    },
+    {
+      "id": "f5_lift_shaft",
+      "name": "Lift (Private Family Access)",
+      "unit": "Family Duplex (Upper)",
+      "type": "lift",
+      "boundsFt": [
+        23.369,
+        12.707,
+        28.363,
+        17.702
+      ],
+      "labelPosFt": [
+        25.9,
+        15.2
+      ]
+    }
+  ],
+  "staircases": [],
+  "kitchenCounters": []
+}
