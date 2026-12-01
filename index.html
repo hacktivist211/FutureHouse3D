@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FutureHouse3D — Bengaluru Residence</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport" aria-label="3D view of the residence. Drag to rotate, pinch to zoom, drag with two fingers to pan."></canvas>
+
+    <!-- Loading Overlay -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-card">
+        <div class="loading-brand">FutureHouse3D</div>
+        <div id="loading-status" class="loading-sub">Loading G + 5 Bengaluru Residence…</div>
+        <div class="loading-bar"><div id="loading-fill" class="loading-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Top HUD Stack (prevents top-bar and info-pill overlap at any viewport width) -->
+    <div class="top-hud-stack">
+      <header id="top-bar" class="top-bar glass-panel"></header>
+      <div id="info-pill" class="info-pill glass-panel hidden" role="status"></div>
+    </div>
+
+    <!--
+      Control dock. On desktop/laptop #ui-dock and #ui-sheet are `display: contents`, so the floor
+      panel and nav bar keep their own fixed positions. On phones/tablets the dock becomes the
+      bottom (or side-rail) control area and #ui-sheet the expandable "Menu" sheet.
+    -->
+    <div id="ui-dock" class="ui-dock">
+      <section id="ui-sheet" class="ui-sheet" aria-label="More controls">
+        <div class="ui-sheet-head">
+          <span class="ui-sheet-title">More controls</span>
+          <button id="btn-sheet-close" class="ui-btn sheet-close-btn" type="button" aria-label="Close more controls">Close</button>
+        </div>
+        <div id="sheet-slot-toolbar" class="sheet-slot"></div>
+        <!-- Camera & Visualization Controls -->
+        <div id="nav-bar" class="nav-bar glass-panel"></div>
+        <div id="sheet-slot-floors" class="sheet-slot"></div>
+      </section>
+
+      <!-- Floor Selector (left panel on desktop/tablet, bottom strip on phones, left rail in landscape) -->
+      <aside id="floor-panel" class="floor-panel glass-panel" aria-label="Floors"></aside>
+
+      <!-- Quick actions (Walkthrough, Day/Evening/Night, Reset) on phones & tablets -->
+      <div id="dock-quick" class="dock-quick" role="toolbar" aria-label="Quick actions"></div>
+    </div>
+
+    <!-- Walkthrough Controls Help (only shown when in Walkthrough mode) -->
+    <div id="walkthrough-hud" class="walkthrough-hud glass-panel hidden"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
