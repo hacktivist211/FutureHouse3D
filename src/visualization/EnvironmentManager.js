@@ -12,7 +12,7 @@ import { SunRenderer } from './SunRenderer.js';
  *   multi-strata clouds, directional sunlight/moonlight, and CubeCamera sky/street reflection probes.
  */
 export class EnvironmentManager {
-  constructor(scene, lighting, renderer = null, camera = null) {
+  constructor(scene, lighting, renderer = null, camera = null, options = {}) {
     this.scene = scene;
     this.lighting = lighting;
     this.renderer = renderer;
@@ -33,12 +33,14 @@ export class EnvironmentManager {
     this._initStars();
     this._initCelestialAndClouds();
 
-    this.setTimeHours(this.timeHours, true);
+    this.setTimeHours(this.timeHours, !options.deferInitialPmrem);
   }
 
-  setProbeHideObjects(objects = []) {
+  setProbeHideObjects(objects = [], refreshProbe = true) {
     this._probeHideObjects = objects.filter(Boolean);
-    this._refreshReflectionProbe(true);
+    if (refreshProbe) {
+      this._refreshReflectionProbe(true);
+    }
   }
 
   _initSky() {
