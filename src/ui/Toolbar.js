@@ -32,6 +32,22 @@ export const LAYOUT_MQ = {
 };
 
 /**
+ * True on mobile phones (touch/coarse pointer paired with phone portrait width or short landscape
+ * dimensions), while keeping laptops, desktops, and tablets/iPads unchanged.
+ */
+export function isMobilePhoneViewport() {
+  if (typeof window === 'undefined') return false;
+  const w = window.innerWidth || 0;
+  const h = window.innerHeight || 0;
+  const mq = (q) => typeof window.matchMedia === 'function' && window.matchMedia(q).matches;
+  const hasCoarse = mq('(pointer: coarse)') || mq('(any-pointer: coarse)');
+  const hasFinePrimary = mq('(pointer: fine)');
+  const touchDevice = hasCoarse || ((typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0) && !hasFinePrimary);
+  const phoneViewport = (w > 0 && w <= 599) || (h > 0 && h <= 500 && w <= 960);
+  return Boolean(touchDevice && phoneViewport);
+}
+
+/**
  * Moves `node`s into `target()` containers while `query` matches, and back to their exact original
  * DOM position otherwise (a comment marker remembers the spot). Event listeners stay attached.
  */
