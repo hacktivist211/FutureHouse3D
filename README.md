@@ -34,7 +34,9 @@ An interactive, browser-based 3D architectural visualization of **Mr. Seshaiah's
 - **Interactive Door & Vertical Transport (`DoorBuilder`, `TransportManager`):** Automatically pauses and swings open hinged doors and the pedestrian gate before walking through, and lets viewers choose **Take Lift** (synchronized animated lift car + sliding doors) or **Take Stairs** (step-by-step dog-leg & Duplex U-staircase climbing).
 - **Anti-Clip Follow Camera (`TourCamera`) & Narration (`GuidedTourPanel`, `DialogueManager`):** Raycast/cone collision avoids wall clipping during movement and supports toggleable browser Web Speech narration.
 
-### 5. Responsive Experience & Hover Inspection
+### 5. Synchronized Loading, Responsive Experience & Mobile Floor UX
+- **Synchronized Initialization (`SceneManager`, `Renderer`, `MaterialManager`):** Real staged progress prepares residence geometry, furnishings, landscaping, decoded textures, world `CubeCamera` reflections, initial shadows, and shader compilation before revealing the scene—eliminating post-load freezing.
+- **Mobile-Only Intelligent Floor Presentation (`isMobilePhoneViewport` in `Toolbar.js` & `SceneManager.js`):** On mobile phones, tapping any individual or multi-floor selection automatically activates Dollhouse + Cutaway framing so interior rooms and stair/lift connections appear unobstructed immediately, while tapping **All Floors** restores the exterior building view. Desktop, laptop, and tablet/iPad workflows keep full manual controls unchanged.
 - **Desktop, Tablet & Phone Layouts (`src/styles.css`, `src/ui/`):** Adapts cleanly across widescreen desktops, laptops, tablets, and mobile phones with touch orbit, pinch-to-zoom, two-finger pan, and tap-to-identify hover tooltips (`HoverSystem`).
 
 ---
