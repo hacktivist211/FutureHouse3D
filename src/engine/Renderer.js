@@ -171,11 +171,12 @@ class AdaptiveResolution {
  * + Dynamic earth-balanced Sky PMREM reflections + true pre-OutputPass draw/triangle telemetry.
  */
 export class Renderer {
-  constructor(canvas, scene, camera = null) {
+  constructor(canvas, scene, camera = null, options = {}) {
     this.canvas = canvas;
     this.scene = scene;
     this.camera = camera;
     this._isSoftwareWebGL = false;
+    this._isCoarsePointer = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     this._lastSceneCalls = 0;
     this._lastSceneTriangles = 0;
 
@@ -211,13 +212,16 @@ export class Renderer {
     this.renderer.toneMappingExposure = 0.86;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-    // Initial RoomEnvironment PMREM (immediately upgraded once EnvironmentManager sets Sky/Cube PMREM)
+    // Skip fallback RoomEnvironment PMREM when EnvironmentManager immediately supplies sky/probe PMREM
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
-    const roomEnv = new RoomEnvironment();
-    this.envRT = this.pmrem.fromScene(roomEnv, 0.04);
-    scene.environment = this.envRT.texture;
+    this.envRT = null;
+    if (!options.skipInitialEnv) {
+      const roomEnv = new RoomEnvironment();
+      this.envRT = this.pmrem.fromScene(roomEnv, 0.04);
+      scene.environment = this.envRT.texture;
+      roomEnv.dispose();
+    }
     scene.environmentIntensity = 0.26;
-    roomEnv.dispose();
 
     // World-space CubeCamera probe, allocated lazily (mobile tiers use the cheaper sky-only PMREM).
     // Its size MUST equal PMREMGenerator.fromScene's fixed 256 so every environment map shares one
@@ -233,10 +237,19 @@ export class Renderer {
     this.outputPass = null;
     this.smaaPass = null;
     this._composerSamples = 0;
-    this._isCoarsePointer = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     if (camera && this._shouldUseComposer()) {
       this._initComposer(scene, camera);
     }
+  }
+
+  resetAdaptiveWarmup() {
+    if (!this.adaptive) return;
+    this.adaptive.scale = 1;
+    this.adaptive.ema = 1 / 60;
+    this.adaptive.slowFor = 0;
+    this.adaptive.fastFor = 0;
+    this.adaptive.cooldown = 1.5;
+    this.adaptive.warmupFrames = 16;
   }
 
   getQualityConfig() {
