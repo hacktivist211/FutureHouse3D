@@ -23,6 +23,13 @@ export class CameraManager {
     this.animating = true;
   }
 
+  snapTo(pos, target) {
+    this.animating = false;
+    this.camera.position.copy(pos);
+    this.controls.orbit.target.copy(target);
+    this.controls.orbit.update();
+  }
+
   zoomStep(factor) {
     const offset = this.camera.position.clone().sub(this.controls.orbit.target);
     offset.multiplyScalar(factor);
