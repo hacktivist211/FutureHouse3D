@@ -35,7 +35,7 @@ import { DollhouseMode } from '../visualization/DollhouseMode.js';
 import { CutawayMode } from '../visualization/CutawayMode.js';
 import { OcclusionManager } from '../visualization/OcclusionManager.js';
 
-import { Toolbar } from '../ui/Toolbar.js';
+import { Toolbar, isMobilePhoneViewport } from '../ui/Toolbar.js';
 import { FloorSelector } from '../ui/FloorSelector.js';
 import { NavigationUI } from '../ui/NavigationUI.js';
 import { HoverSystem } from '../interaction/HoverSystem.js';
@@ -57,8 +57,10 @@ export class SceneManager {
     this.camera.position.set(-15.5, 19.5, 22.0);
     this.camera.layers.enable(RENDER_BATCH_LAYER); // merged per-floor draw batches
 
-    this.renderer = new Renderer(canvas, this.scene, this.camera);
+    this.onProgress?.(6, 'Initializing WebGL renderer…');
+    this.renderer = new Renderer(canvas, this.scene, this.camera, { skipInitialEnv: true });
     const qCfg = this.renderer.getQualityConfig();
+    this.onProgress?.(12, 'Generating architectural materials…');
     this.materials = new MaterialManager({ texScale: qCfg.texScale, anisotropy: qCfg.anisotropy });
     this.lighting = new Lighting(this.scene, this.materials);
     this.lighting.setShadowMapSize(qCfg.shadowSize);
@@ -69,7 +71,9 @@ export class SceneManager {
 
     this.floorManager = new FloorManager();
     this.cameraPresets = new CameraPresets(this.coords, this.cameraManager);
-    this.environment = new EnvironmentManager(this.scene, this.lighting, this.renderer, this.camera);
+    this.environment = new EnvironmentManager(this.scene, this.lighting, this.renderer, this.camera, {
+      deferInitialPmrem: true
+    });
     this.dollhouse = new DollhouseMode();
     this.cutaway = new CutawayMode();
     this.occlusion = new OcclusionManager(this.coords, this.floorsData);
@@ -96,6 +100,7 @@ export class SceneManager {
       worldReady: false
     };
     this._savedStateBeforeWalk = null;
+    this._mobileSavedViewBeforeFloor = null;
     this._floorColliders = new Map();
     this._floorRoots = new Map();
     this._hoverRoots = [];
@@ -104,22 +109,21 @@ export class SceneManager {
     this._lastActivityMs = performance.now();
     this._lastIdleRenderMs = 0;
 
-    this._buildCoreWorld();
     this._initWalkthrough();
     this.hoverSystem = new HoverSystem(this.canvas, this.camera, this._hoverRoots);
     this._initUI();
     this._bindEvents();
 
-    // Start overlooking the hero neighborhood approach
-    this.cameraPresets.goIsometric('all', this.floorsData);
-    this._syncUI();
+    // Position camera directly at hero isometric angle so GPU warmup matches initial reveal
+    this.cameraPresets.goIsometric('all', this.floorsData, true);
+    this._syncUI(false);
 
     this.clock = new THREE.Clock();
     this._rafId = null;
     this._lastShadowRefreshMs = 0;
-    this._worldReadyPromise = null;
-    /** Resolves once the first frame has been painted (architecture visible, camera usable). */
-    this.ready = this._warmupAndStart();
+    this._worldReadyPromise = this._initializeWorld();
+    /** Resolves once the entire initial scene, probes, shadows & shaders are warmed and ready. */
+    this.ready = this._worldReadyPromise;
   }
 
   /**
@@ -145,22 +149,28 @@ export class SceneManager {
     }
   }
 
-  async _warmupAndStart() {
-    this.onProgress?.(94, 'Preparing materials…');
-    await this._compileAsync(this.scene);
-    if (this._disposed) return;
-    this.renderer.render(this.scene, this.camera);
-    this.onProgress?.(100, 'Ready');
-    this._worldReadyPromise = this._streamSecondaryWorld();
-    this._animate();
-  }
-
   markDirty() {
     this._lastActivityMs = performance.now();
   }
 
-  _buildCoreWorld() {
-    this.onProgress?.(20, 'Constructing residence structure…');
+  /** One toggle list per Dollhouse visibility class (side / railing) instead of one per wall record. */
+  _dollhouseToggleLists(records) {
+    const byClass = new Map();
+    for (const rec of records) {
+      if (!rec?.meshes?.length) continue;
+      const k = DollhouseMode.visibilityClass(rec);
+      if (!byClass.has(k)) byClass.set(k, { items: [], rep: rec });
+      byClass.get(k).items.push(...rec.meshes);
+    }
+    return [...byClass.values()].map(({ items, rep }) => ({ items, onBatch: (m) => rep.meshes.push(m) }));
+  }
+
+  async _initializeWorld() {
+    this._streamingInProgress = true;
+    await nextFrame();
+    if (this._disposed) return;
+
+    this.onProgress?.(16, 'Constructing residence structure…');
 
     // 1. Hero Property Envelope (Plinth, Entry Steps, Compound Walls, Gates, "Mr Seshaiah Residence" Plaque)
     const plotBuilder = new PlotBuilder(this.coords, this.materials, this.lighting);
@@ -177,7 +187,7 @@ export class SceneManager {
     this._hoverRoots.push(plotGroup, liftShaftGroup);
     this.floorManager.initGhosts(this.scene, this.coords, this.floorsData, defaultsData);
 
-    // 3. All 6 Core Structural Levels (Slabs, Walls, Doors, Windows, Stairs, Lift Landings, Stilt Parking)
+    // 3. All 6 Core Structural Levels (yielded periodically to keep loading bar & main thread responsive)
     const floorBuilder = new FloorBuilder(this.coords, this.materials);
     const groundFloorBuilder = new GroundFloorBuilder(this.coords, this.materials, this.lighting);
     const wallBuilder = new WallBuilder(this.coords, this.materials);
@@ -190,6 +200,10 @@ export class SceneManager {
     const stairBuilder = new StaircaseBuilder(this.coords, this.materials, this.lighting);
 
     for (let i = 0; i < this.floorsData.length; i++) {
+      if (i > 0 && i % 2 === 0) {
+        await nextFrame();
+        if (this._disposed) return;
+      }
       const fData = this.floorsData[i];
       const nextFData = this.floorsData[i + 1] || null;
       const fRoot = new THREE.Group();
@@ -213,6 +227,7 @@ export class SceneManager {
       }
 
       this._floorColliders.set(fData.floorNumber, [...groundColliders]);
+      this.walkthrough?.addFurnitureColliders(fData.floorNumber, groundColliders);
       this._floorRoots.set(fData.floorNumber, fRoot);
 
       fRoot.add(
@@ -240,7 +255,6 @@ export class SceneManager {
       this.dollhouse.registerFloorWalls(dollRecords);
       this.cutaway.registerUpperParts(floorUppers);
 
-      // Render-only batching: ~350 static meshes per floor -> a few dozen draws (originals stay pickable)
       const stats = batchForRender(fRoot, {
         controllers: [ceilingGroup, interiorSlabGroup],
         toggleLists: [
@@ -252,7 +266,7 @@ export class SceneManager {
       this._batchedSources = (this._batchedSources || 0) + stats.sources;
       this._batchCount = (this._batchCount || 0) + stats.batches;
 
-      this.onProgress?.(35 + Math.round(((i + 1) / this.floorsData.length) * 42));
+      this.onProgress?.(20 + Math.round(((i + 1) / this.floorsData.length) * 26));
     }
 
     // 4. Roof Terrace, Pergola, Solar Water Heater & Exterior Facade Accents
@@ -268,27 +282,8 @@ export class SceneManager {
       this._probeHideBase.push(b.rootGroup);
     }
 
-    // Apply initial Daylight mode immediately (Environment probe refines once world streams cleanly)
-    this.lighting.setInteriorFillsEnabled(false);
-    this.environment.setMode(this.state.envMode);
-    this.onProgress?.(92, 'Opening viewport…');
-  }
-
-  /** One toggle list per Dollhouse visibility class (side / railing) instead of one per wall record. */
-  _dollhouseToggleLists(records) {
-    const byClass = new Map();
-    for (const rec of records) {
-      if (!rec?.meshes?.length) continue;
-      const k = DollhouseMode.visibilityClass(rec);
-      if (!byClass.has(k)) byClass.set(k, { items: [], rep: rec });
-      byClass.get(k).items.push(...rec.meshes);
-    }
-    return [...byClass.values()].map(({ items, rep }) => ({ items, onBatch: (m) => rep.meshes.push(m) }));
-  }
-
-  async _streamSecondaryWorld() {
-    // Stage 1..3: Progressive yielding without blocking UI; defer shadow+probe updates until world ready
-    this._streamingInProgress = true;
+    // 5. Site Terrain & Neighborhood Context
+    this.onProgress?.(50, 'Loading site terrain & neighborhood…');
     await nextFrame();
     if (this._disposed) return;
 
@@ -302,18 +297,14 @@ export class SceneManager {
     const terrainGroup = terrainBuilder.build(plotData);
     const neighborBuilder = new NeighborhoodBuilder(this.coords, this.materials, this.lighting);
     const neighborGroup = neighborBuilder.build();
-    await this._compileAsync(terrainGroup);
-    await this._compileAsync(neighborGroup);
-    if (this._disposed) return;
-    this.scene.add(terrainGroup);
-    this.scene.add(neighborGroup);
+    this.scene.add(terrainGroup, neighborGroup);
     const occludable = neighborBuilder.getOccludableBuildings();
     this.occlusion.registerBuildings(occludable);
     this.controls.setNeighborBounds(occludable);
     this._hoverRoots.push(terrainGroup, neighborGroup);
-    this.environment.setMode(this.state.envMode);
 
-    // Stage 2: Interior Furnishings Split Across 2 Smooth Frames
+    // 6. Interior Furnishings Across All 6 Levels (yielded across batches before GPU warmup)
+    this.onProgress?.(58, 'Furnishing duplex & apartments…');
     await nextFrame();
     if (this._disposed) return;
 
@@ -327,20 +318,10 @@ export class SceneManager {
     const kitchenBuilder = new KitchenBuilder(this.coords, this.materials);
     const bathBuilder = new BathroomBuilder(this.coords, this.materials);
     const furnitureBuilder = new FurnitureBuilder(this.coords, this.materials, this.lighting);
-
     const skipInteriorShadows = this.renderer.qualityProfile !== 'high';
-    const pendingInteriors = [];
-    const attachInteriors = async () => {
-      // Compile new furniture materials in parallel before they can be drawn, then attach
-      for (const [, g] of pendingInteriors) await this._compileAsync(g);
-      if (this._disposed) return;
-      for (const [root, g] of pendingInteriors) root.add(g);
-      pendingInteriors.length = 0;
-      if (this.state.cutaway) this.cutaway.setEnabled(true);
-      this.floorManager.applyVisibilityState(this.state);
-    };
-    const populateFloorBatch = (startIdx, endIdx) => {
-      for (let i = startIdx; i < endIdx; i++) {
+
+    const populateFloorRange = (indices) => {
+      for (const i of indices) {
         const fData = this.floorsData[i];
         const fRoot = this._floorRoots.get(fData.floorNumber);
         if (!fRoot) continue;
@@ -362,7 +343,7 @@ export class SceneManager {
         });
         this._batchedSources = (this._batchedSources || 0) + st.sources;
         this._batchCount = (this._batchCount || 0) + st.batches;
-        pendingInteriors.push([fRoot, interiorGroup]);
+        fRoot.add(interiorGroup);
         this.floorManager.registerFloorInteriorGroup(fData.floorNumber, interiorGroup);
 
         const addedColliders = [...(kitColliders || []), ...(bathColliders || []), ...(furnColliders || [])];
@@ -378,18 +359,17 @@ export class SceneManager {
       }
     };
 
-    // Upper duplex floors first (hero floors, visible through glazing in the default view)
-    populateFloorBatch(3, this.floorsData.length);
-    await attachInteriors();
-    await nextFrame();
-    if (this._disposed) return;
-    populateFloorBatch(0, 3);
-    await attachInteriors();
-
-    // Stage 3: Landscaping, Street Vehicles, Residents & Final CubeCamera Reflection Probe
+    populateFloorRange([3, 4, 5]);
+    this.onProgress?.(68, 'Furnishing apartments & parking…');
     await nextFrame();
     if (this._disposed) return;
 
+    populateFloorRange([0, 1, 2]);
+    this.onProgress?.(78, 'Adding landscaping & streetscape…');
+    await nextFrame();
+    if (this._disposed) return;
+
+    // 7. Landscaping, Street Vehicles & Residents
     const [{ LandscapingBuilder }, { VehiclesBuilder }, { PeopleBuilder }] = await Promise.all([
       import('../world/LandscapingBuilder.js'),
       import('../world/VehiclesBuilder.js'),
@@ -402,19 +382,53 @@ export class SceneManager {
     const peopleGroup = new PeopleBuilder(this.coords, this.materials).build();
     batchForRender(vehiclesGroup);
     batchForRender(peopleGroup);
-    for (const g of [landscapingGroup, vehiclesGroup, peopleGroup]) await this._compileAsync(g);
-    if (this._disposed) return;
     this.scene.add(landscapingGroup, vehiclesGroup, peopleGroup);
     this._hoverRoots.push(landscapingGroup, vehiclesGroup, peopleGroup);
 
     this._streamingInProgress = false;
-    this.environment.setProbeHideObjects(this._probeHideBase || []);
+
+    // 8. Final Texture Decode, Single World Reflection Probe, Shadows, Unified Compile & Warmup Frame
+    this.onProgress?.(86, 'Preparing textures & reflections…');
+    await nextFrame();
+    if (this._disposed) return;
+
+    await this.materials.whenTexturesReady(2500);
+    if (this._disposed) return;
+
+    this.floorManager.applyVisibilityState(this.state);
+    this.environment.setProbeHideObjects(this._probeHideBase || [], false);
     this.environment.setTimeHours(this.environment.timeHours, true);
-    this.lighting.setInteriorFillsEnabled(this.state.exteriorMode === 'interior' || this.state.walkthrough || this.state.dollhouse || this.state.cutaway);
+    this.lighting.updateVisibilityContext({
+      qualityProfile: this.renderer?.qualityProfile,
+      visibleFloors: this.floorManager.getVisibleArray(),
+      activeRoomView: false,
+      focusPos: this.controls?.orbit?.target,
+      interiorFillsEnabled: false
+    });
+    this.lighting.syncPool();
+    this.occlusion.update(0.016, this.camera, this.state, 'all', this.floorManager.floorBundles);
     this.renderer.requestShadowUpdate();
+
+    this.onProgress?.(93, 'Compiling shaders & shadows…');
+    await this._compileAsync(this.scene);
+    if (this._disposed) return;
+
+    await nextFrame();
+    if (this._disposed) return;
+
+    // Warm the complete initial scene (shadows + post-processing + GPU textures) before reveal
+    this.renderer.render(this.scene, this.camera);
     this.state.worldReady = true;
+    this._syncUI(false);
+    this.renderer.resetAdaptiveWarmup();
+    this.clock.getDelta();
     this.markDirty();
-    this._syncUI();
+
+    this.onProgress?.(100, 'Ready');
+    await nextFrame();
+    if (this._disposed) return;
+
+    this._animate();
   }
 
   _initWalkthrough() {
@@ -587,6 +601,7 @@ export class SceneManager {
 
   _setExteriorInterior(mode) {
     if (this.state.walkthrough) this._exitWalkthrough();
+    this._mobileSavedViewBeforeFloor = null;
     this.state.activeRoomView = false;
     this.state.exteriorMode = mode;
 
@@ -706,10 +721,34 @@ export class SceneManager {
       this._exitWalkthrough();
     }
     this.state.activeRoomView = false;
+
+    const mobilePhone = isMobilePhoneViewport();
+    const wasAllFloors = this.floorManager.allFloors;
+    const wasSelectedCount = this.floorManager.selectedFloors.size;
+
     this.floorManager.selectFloor(floorOrAll);
 
     if (!this.floorManager.allFloors) {
       const selArr = this.floorManager.getSelectedArray();
+      if (mobilePhone) {
+        if (wasAllFloors && !this._mobileSavedViewBeforeFloor) {
+          this._mobileSavedViewBeforeFloor = {
+            dollhouse: this.state.dollhouse,
+            cutaway: this.state.cutaway,
+            exploded: this.state.exploded,
+            exteriorMode: this.state.exteriorMode
+          };
+        }
+        if (selArr.length > 0) {
+          this.state.exploded = false;
+          this.floorManager.setExploded(false, true);
+          this.state.dollhouse = true;
+          this.dollhouse.setEnabled(true);
+          this.state.cutaway = true;
+          this.cutaway.setEnabled(true);
+          this.state.exteriorMode = 'interior';
+        }
+      }
       if (selArr.length > 0) {
         this.state.exteriorMode = 'interior';
         const topSel = typeof floorOrAll === 'number' && this.floorManager.selectedFloors.has(floorOrAll)
@@ -717,18 +756,54 @@ export class SceneManager {
           : selArr[selArr.length - 1];
         this.liftBuilder.setTargetFloor(topSel, this.floorsData);
       }
+    } else if (mobilePhone && this._mobileSavedViewBeforeFloor) {
+      const prev = this._mobileSavedViewBeforeFloor;
+      this._mobileSavedViewBeforeFloor = null;
+      this.state.dollhouse = prev.dollhouse;
+      this.state.cutaway = prev.cutaway;
+      this.state.exploded = prev.exploded;
+      this.state.exteriorMode = prev.exteriorMode;
+      this.dollhouse.setEnabled(this.state.dollhouse);
+      this.cutaway.setEnabled(this.state.cutaway);
+      this.floorManager.setExploded(this.state.exploded, true);
     } else {
+      this._mobileSavedViewBeforeFloor = null;
       this.state.exteriorMode = (this.state.dollhouse || this.state.cutaway) ? 'interior' : 'exterior';
     }
 
     this.floorManager.applyVisibilityState(this.state);
-    this.cameraPresets.frameSelectedFloors(
-      this.floorManager.selectedFloor,
-      this.floorsData,
-      this.camera.position,
+
+    if (this.floorManager.allFloors && mobilePhone) {
+      if (this.state.dollhouse || this.state.cutaway || this.state.exteriorMode === 'interior') {
+        this.cameraPresets.goInteriorView('all', this.floorsData);
+      } else {
+        this.cameraPresets.goIsometric('all', this.floorsData);
+      }
+    } else {
+      const selArr = this.floorManager.getSelectedArray();
+      const preserveAngle = mobilePhone && (wasAllFloors || wasSelectedCount === 0)
+        ? false
+        : floorOrAll !== 'all';
+      const mobileDir = mobilePhone && !this.floorManager.allFloors && selArr.length > 0
+        ? new THREE.Vector3(-0.54, selArr.length > 1 ? 0.44 : 0.56, 0.72).normalize()
+        : null;
+      this.cameraPresets.frameSelectedFloors(
+        this.floorManager.selectedFloor,
+        this.floorsData,
+        this.camera.position,
+        this.controls.orbit.target,
+        preserveAngle,
+        mobileDir
+      );
+    }
+
+    this.dollhouse.update(
+      this.camera,
       this.controls.orbit.target,
-      floorOrAll !== 'all'
+      this.state.cutaway,
+      this.state.activeRoomView || this.state.walkthrough
     );
+    this.floorManager.updateCutawaySteepness(this.camera, this.controls.orbit.target, this.state);
     this._syncUI();
   }
 
@@ -878,6 +953,7 @@ export class SceneManager {
 
   _applyNamedView(viewId) {
     if (this.state.walkthrough) this._exitWalkthrough();
+    this._mobileSavedViewBeforeFloor = null;
 
     if (viewId.startsWith('int_')) {
       // Full enclosed architectural room photography with ceilings, cove lights, and outdoor context
@@ -957,6 +1033,7 @@ export class SceneManager {
 
   _resetAll() {
     if (this.state.walkthrough) this._exitWalkthrough();
+    this._mobileSavedViewBeforeFloor = null;
     this.state.activeRoomView = false;
     this.state.dollhouse = false;
     this.state.cutaway = false;
@@ -979,7 +1056,7 @@ export class SceneManager {
     this._syncUI();
   }
 
-  _syncUI() {
+  _syncUI(requestShadows = true) {
     this.markDirty();
     const visibleFloors = this.floorManager.getVisibleArray();
     const interiorFills =
@@ -995,7 +1072,9 @@ export class SceneManager {
       focusPos: this.controls?.orbit?.target,
       interiorFillsEnabled: interiorFills
     });
-    this.renderer?.requestShadowUpdate();
+    if (requestShadows) {
+      this.renderer?.requestShadowUpdate();
+    }
     this.controls.setInsideRoomMode(this.state.activeRoomView);
     this.toolbar.updateState(this.state);
     this.floorSelector.updateState({
