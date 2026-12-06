@@ -40,6 +40,7 @@ function hash2(x, y) {
 export class MaterialManager {
   constructor({ texScale = 1.0, anisotropy = 8 } = {}) {
     this.textures = [];
+    this._pendingTexturePromises = [];
     this.materials = {};
     this.texScale = texScale;
     this.anisotropy = anisotropy;
@@ -1295,34 +1296,59 @@ export class MaterialManager {
 
   applyLoadedTexture(matKey, texPath, options = {}) {
     const mat = this.materials[matKey];
-    if (!mat) return;
+    if (!mat) return Promise.resolve();
     const loader = new THREE.TextureLoader();
-    loader.load(
-      texPath,
-      (tex) => {
-        if (this._disposed) {
-          tex.dispose();
-          return;
+    const promise = new Promise((resolve) => {
+      loader.load(
+        texPath,
+        async (tex) => {
+          if (this._disposed) {
+            tex.dispose();
+            resolve();
+            return;
+          }
+          try {
+            await tex.image?.decode?.();
+          } catch {
+            // Proceed cleanly if decode() rejects or image already decoded
+          }
+          if (this._disposed) {
+            tex.dispose();
+            resolve();
+            return;
+          }
+          tex.colorSpace = options.srgb === false ? THREE.NoColorSpace : THREE.SRGBColorSpace;
+          if (options.clamp) {
+            tex.wrapS = THREE.ClampToEdgeWrapping;
+            tex.wrapT = THREE.ClampToEdgeWrapping;
+          } else {
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+          }
+          if (options.repeat) tex.repeat.set(options.repeat[0], options.repeat[1]);
+          tex.anisotropy = this.anisotropy;
+          this._track(tex);
+          mat.map = tex;
+          mat.needsUpdate = true;
+          resolve();
+        },
+        undefined,
+        () => {
+          // Keep procedural texture if optional external image unavailable
+          resolve();
         }
-        tex.colorSpace = options.srgb === false ? THREE.NoColorSpace : THREE.SRGBColorSpace;
-        if (options.clamp) {
-          tex.wrapS = THREE.ClampToEdgeWrapping;
-          tex.wrapT = THREE.ClampToEdgeWrapping;
-        } else {
-          tex.wrapS = THREE.RepeatWrapping;
-          tex.wrapT = THREE.RepeatWrapping;
-        }
-        if (options.repeat) tex.repeat.set(options.repeat[0], options.repeat[1]);
-        tex.anisotropy = this.anisotropy;
-        this._track(tex);
-        mat.map = tex;
-        mat.needsUpdate = true;
-      },
-      undefined,
-      () => {
-        // Keep procedural texture if optional external image unavailable
-      }
-    );
+      );
+    });
+    this._pendingTexturePromises.push(promise);
+    return promise;
+  }
+
+  async whenTexturesReady(timeoutMs = 2500) {
+    if (!this._pendingTexturePromises.length) return;
+    await Promise.race([
+      Promise.allSettled(this._pendingTexturePromises),
+      new Promise((resolve) => setTimeout(resolve, timeoutMs))
+    ]);
   }
 
   get(name) {
