@@ -17,10 +17,8 @@ const updateProgress = (pct, msg = null) => {
 
 const finishLoadingScreen = () => {
   requestAnimationFrame(() => {
-    setTimeout(() => {
-      loadingScreen?.classList.add('fade-out');
-      setTimeout(() => loadingScreen?.remove(), 400);
-    }, 120);
+    loadingScreen?.classList.add('fade-out');
+    setTimeout(() => loadingScreen?.remove(), 380);
   });
 };
 
