@@ -99,14 +99,16 @@ export class CameraPresets {
     if (spec.isAll) return 35.0;
     const cam = this.cameraManager?.camera;
     const vFov = THREE.MathUtils.degToRad(cam?.fov || 45);
-    const aspect = Math.max(0.55, cam?.aspect || 1.77);
+    const rawAspect = cam?.aspect || 1.77;
+    const isPortrait = rawAspect < 0.85;
+    const aspect = Math.max(isPortrait ? 0.45 : 0.55, rawAspect);
     const hFov = 2 * Math.atan(Math.tan(vFov * 0.5) * aspect);
 
-    // Building footprint diagonal half-extent ~8.0 m; allow clean margin around top/bottom HUD bars
+    // Building footprint diagonal half-extent ~7.2 m; portrait screens fill horizontally slightly fuller
     const fillV = spec.nums.length === 1 ? 0.45 : 0.62;
-    const fillH = 0.64;
+    const fillH = isPortrait ? 0.84 : 0.64;
     const vDist = ((spec.spanY + 1.8) * 0.5) / (fillV * Math.tan(vFov * 0.5));
-    const hDist = 7.6 / (fillH * Math.tan(hFov * 0.5));
+    const hDist = (isPortrait ? 6.6 : 7.6) / (fillH * Math.tan(hFov * 0.5));
     const minDist = spec.nums.length === 1 ? 15.8 : 18.4;
     return Math.max(minDist, vDist, hDist);
   }
@@ -115,14 +117,19 @@ export class CameraPresets {
    * Smoothly frames a single floor or any multi-floor combination while optionally preserving
    * the user's current horizontal orbit angle & comfortable vertical viewing pitch.
    */
-  frameSelectedFloors(selectedSpec, floorsData, currentCamPos = null, currentTarget = null, preserveAngle = true) {
+  frameSelectedFloors(selectedSpec, floorsData, currentCamPos = null, currentTarget = null, preserveAngle = true, preferredDir = null) {
     const spec = this.getFloorFocusSpec(selectedSpec, floorsData);
     if (spec.isEmpty) return;
 
+    const rawAspect = this.cameraManager?.camera?.aspect || 1.77;
+    const isPortrait = rawAspect < 0.85;
+
     // Ground Floor isolated view avoids foreground tree canopy cleanly from front-gate open angle
     if (!spec.isAll && spec.nums.length === 1 && spec.nums[0] === 0) {
-      const gPos = new THREE.Vector3(-8.4, 9.2, 16.5);
       const gTgt = new THREE.Vector3(0.0, 2.0, 0.2);
+      const baseOffset = new THREE.Vector3(-8.4, 7.2, 16.3);
+      if (isPortrait) baseOffset.multiplyScalar(1.65);
+      const gPos = gTgt.clone().add(baseOffset);
       this.cameraManager.flyTo(gPos, gTgt);
       return;
     }
@@ -145,7 +152,9 @@ export class CameraPresets {
       }
     }
 
-    const defaultDir = new THREE.Vector3(-0.56, 0.34, 0.80).normalize();
+    const defaultDir = preferredDir
+      ? preferredDir.clone().normalize()
+      : new THREE.Vector3(-0.56, 0.34, 0.80).normalize();
     const pos = target.clone().addScaledVector(defaultDir, dist);
     this.cameraManager.flyTo(pos, target);
   }
@@ -160,14 +169,15 @@ export class CameraPresets {
     this.frameSelectedFloors(selectedFloor, floorsData, null, null, false);
   }
 
-  goIsometric(selectedFloor, floorsData) {
+  goIsometric(selectedFloor, floorsData, immediate = false) {
     const spec = this.getFloorFocusSpec(selectedFloor, floorsData);
     if (spec.isEmpty) return;
     if (spec.isAll) {
       // Balanced hero isometric view framing G + 5 levels + rooftop pergola + blue sky cleanly below top HUD
       const pos = new THREE.Vector3(-27.8, 12.6, 37.5);
       const target = new THREE.Vector3(0.4, 9.6, 0.0);
-      this.cameraManager.flyTo(pos, target);
+      if (immediate) this.cameraManager.snapTo(pos, target);
+      else this.cameraManager.flyTo(pos, target);
       return;
     }
     this.frameSelectedFloors(selectedFloor, floorsData, null, null, false);
